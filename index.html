@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Sorting Visualizer</h1>
+        <div class="bars-container" id="bars-container"></div>
+
+        <div class="buttons-container">
+            <button onclick="generateArray();" id="generateArrayButton">Generate Array</button>
+            <button onclick="sort();" id="sortButton">Sort</button>
+
+            <select name="sorting-type" id="sorting-type">
+                <option value="">Select Sorting</option>
+                
+                <option value="Selectionsort">Selectionsort</option>
+                <option value="Bubblesort">Bubblesort</option>
+                <option value="Mergesort">Mergesort</option>
+                <option value="Quicksort">Quicksort</option>
+                <option value="Insertionsort">Insertionsort</option>
+
+            </select>
+
+            <input type="number" min="1" max="1000" value="100" label="delay-time" name="delay-time" id="delay-time"
+                placeholder="Delay"
+                step="1" oninput="changeGlobalDelayPeriod();">
+        </div>
+
+    </div>
+
+    <div class="alert" id="alert" style="display: none;">
+        <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+        <span id="alertContent"><strong>Danger!</strong> Array is already sorted!</span>
+    </div>
+
+</body>
+
+
+<script type="module">
+
+    import { sort, changeGlobalDelayPeriod, generateArray } from "./scripts/index.js"
+
+    window.sort = sort;
+    window.changeGlobalDelayPeriod = changeGlobalDelayPeriod;
+    window.generateArray = generateArray;
+
+    generateArray();
+</script>
+
+</html>
